@@ -28,16 +28,23 @@ ORIENTACIONES = {"norte": (-1, 0), "sur": (1, 0), "este": (0, 1), "oeste": (0, -
 ID_JUGADOR = "jugador"
 ID_MAQUINA = "maquina"
 
-# Compatibilidad con funciones.py
-CASILLA_VACIA = AGUA
+#Mensajes de instrucciones y errores
+INSTRUCCIONES = f"""Bienvenido al juego de Hundir la Flota.
+Instrucciones:
+1. El objetivo del juego es hundir todos los barcos del oponente.
+2. El tablero es de {TAMANO_TABLERO}x{TAMANO_TABLERO} y los barcos se colocan de manera aleatoria.
+Cada jugador tiene {TOTAL_CASILLAS_BARCOS} casillas ocupadas por barcos.
+3. Para disparar, ingresa las coordenadas en el formato fila, columna (por ejemplo 7,8).
+4. Las filas y columnas van de 0 a {TAMANO_TABLERO - 1}.
+5. Si aciertas el disparo, vuelves a disparar. Si das en el agua, es el turno del oponente.
+6. Los simbolos en el tablero son los siguientes:
+   {AGUA} : Agua (sin disparar)
+   {BARCO} : Barco (sin disparar)
+   {BARCO_TOCADO} : Barco tocado
+   {AGUA_DISPARADA} : Agua donde ya se ha disparado previamente
+7. El juego termina cuando un jugador hunde todos los barcos del oponente.
+¡Buena suertey que comience el juego!"""
 
-INSTRUCCIONES = """
-HUNDIR LA FLOTA
-El objetivo es hundir todos los barcos del rival.
-Introduce las coordenadas de tu disparo como fila,columna.
-Las filas y columnas van del 0 al 9.
-"""
-
-MENSAJE_COORDENADAS = "Introduce fila y columna (ejemplo 2,5): "
-MENSAJE_ERROR = "Entrada incorrecta. Introduce dos números separados por una coma."
-MENSAJE_FUERA = "Coordenadas fuera del tablero. Prueba otra vez."
+MENSAJE_COORDENADAS = "Ingresa las coordenadas de disparo (fila, columna): "
+MENSAJE_ERROR = "Error: Por favor, ingresa las coordenadas en el formato 'fila, columna' (por ejemplo, 7,8)."
+MENSAJE_FUERA = f"Error: Las coordenadas deben estar entre 0 y {TAMANO_TABLERO - 1}. Por favor, intenta de nuevo."
